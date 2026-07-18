@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Create PIN</title>
+  <meta charset="UTF-8">
+</head>
+<body>
+
+<h1 id="title">Create PIN</h1>
+<pre id="output"></pre>
+
+<script>
+const path = window.location.pathname;
+
+const output = document.getElementById("output");
+
+if (path === "/api/create" || path === "/api/create/") {
+  const pin = Math.floor(1000 + Math.random() * 9000);
+
+  output.textContent = JSON.stringify({
+    success: true,
+    pin: pin,
+    message: "4 digit PIN generated"
+  }, null, 2);
+}
+</script>
+
+</body>
+</html>
